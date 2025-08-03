@@ -1,24 +1,22 @@
-import React from 'react';
-import { IconProps } from '../types';
+import * as React from 'react';
+import { IconProps } from '../types.js';
 
-const ArrowBack: React.FC<IconProps> = ({ 
+const ArrowBack = ({ 
   size = 24, 
   color = 'currentColor', 
   className = '',
   style,
   ...props 
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill={color}
-    className={className}
-    style={style}
-    {...props}
-  >
-    <path d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"/>
-  </svg>
+}: IconProps) => (
+  React.createElement('svg', {
+    width: size,
+    height: size,
+    viewBox: '0 -960 960 960',
+    fill: color,
+    className: className,
+    style: style,
+    ...props
+  }, React.createElement('path', { d: 'm313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z' }))
 );
 
 export default ArrowBack;

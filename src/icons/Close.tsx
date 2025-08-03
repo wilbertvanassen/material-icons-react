@@ -1,24 +1,22 @@
-import React from 'react';
-import { IconProps } from '../types';
+import * as React from 'react';
+import { IconProps } from '../types.js';
 
-const Close: React.FC<IconProps> = ({ 
+const Close = ({ 
   size = 24, 
   color = 'currentColor', 
   className = '',
   style,
   ...props 
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill={color}
-    className={className}
-    style={style}
-    {...props}
-  >
-    <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
-  </svg>
+}: IconProps) => (
+  React.createElement('svg', {
+    width: size,
+    height: size,
+    viewBox: '0 -960 960 960',
+    fill: color,
+    className: className,
+    style: style,
+    ...props
+  }, React.createElement('path', { d: 'm256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z' }))
 );
 
 export default Close;

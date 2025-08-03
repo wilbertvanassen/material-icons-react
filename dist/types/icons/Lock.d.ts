@@ -1,4 +1,4 @@
-import React from 'react';
-import { IconProps } from '../types';
-declare const Lock: React.FC<IconProps>;
+import * as React from 'react';
+import { IconProps } from '../types.js';
+declare const Lock: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 export default Lock;

@@ -41,27 +41,25 @@ const ICON_NAMES = [
   // Add more icons as needed
 ];
 
-const SVGR_TEMPLATE = `import React from 'react';
-import { IconProps } from '../types';
+const SVGR_TEMPLATE = `import * as React from 'react';
+import { IconProps } from '../types.js';
 
-const {{componentName}}: React.FC<IconProps> = ({ 
+const {{componentName}} = ({ 
   size = 24, 
   color = 'currentColor', 
   className = '',
   style,
   ...props 
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill={color}
-    className={className}
-    style={style}
-    {...props}
-  >
-    {{svgContent}}
-  </svg>
+}: IconProps) => (
+  React.createElement('svg', {
+    width: size,
+    height: size,
+    viewBox: '0 -960 960 960',
+    fill: color,
+    className: className,
+    style: style,
+    ...props
+  }, {{svgContent}})
 );
 
 export default {{componentName}};`;
@@ -90,7 +88,14 @@ async function downloadSVG(iconName) {
 
 function extractSVGContent(svgString) {
   const match = svgString.match(/<svg[^>]*>(.*?)<\/svg>/s);
-  return match ? match[1].trim() : "";
+  const content = match ? match[1].trim() : "";
+
+  // Convert SVG content to React.createElement calls
+  return content.replace(/<path([^>]*)\/>/g, (match, attrs) => {
+    // Extract attributes
+    const d = attrs.match(/d="([^"]*)"/)?.[1] || "";
+    return `React.createElement('path', { d: '${d}' })`;
+  });
 }
 
 function toPascalCase(str) {
@@ -142,11 +147,14 @@ async function generateIcons() {
   }
 
   // Generate types file
-  const typesContent = `export interface IconProps extends React.SVGProps<SVGSVGElement> {
+  const typesContent = `import * as React from 'react';
+
+export interface IconProps {
   size?: number | string;
   color?: string;
   className?: string;
   style?: React.CSSProperties;
+  [key: string]: any;
 }
 
 export type IconName = ${iconTypes.join(" | ")};

@@ -1,4 +1,4 @@
-import React from 'react';
-import { IconProps } from '../types';
-declare const Sync: React.FC<IconProps>;
+import * as React from 'react';
+import { IconProps } from '../types.js';
+declare const Sync: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 export default Sync;

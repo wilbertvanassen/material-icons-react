@@ -1,24 +1,22 @@
-import React from 'react';
-import { IconProps } from '../types';
+import * as React from 'react';
+import { IconProps } from '../types.js';
 
-const ArrowDownward: React.FC<IconProps> = ({ 
+const ArrowDownward = ({ 
   size = 24, 
   color = 'currentColor', 
   className = '',
   style,
   ...props 
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill={color}
-    className={className}
-    style={style}
-    {...props}
-  >
-    <path d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"/>
-  </svg>
+}: IconProps) => (
+  React.createElement('svg', {
+    width: size,
+    height: size,
+    viewBox: '0 -960 960 960',
+    fill: color,
+    className: className,
+    style: style,
+    ...props
+  }, React.createElement('path', { d: 'M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z' }))
 );
 
 export default ArrowDownward;

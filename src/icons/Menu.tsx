@@ -1,24 +1,22 @@
-import React from 'react';
-import { IconProps } from '../types';
+import * as React from 'react';
+import { IconProps } from '../types.js';
 
-const Menu: React.FC<IconProps> = ({ 
+const Menu = ({ 
   size = 24, 
   color = 'currentColor', 
   className = '',
   style,
   ...props 
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill={color}
-    className={className}
-    style={style}
-    {...props}
-  >
-    <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
-  </svg>
+}: IconProps) => (
+  React.createElement('svg', {
+    width: size,
+    height: size,
+    viewBox: '0 -960 960 960',
+    fill: color,
+    className: className,
+    style: style,
+    ...props
+  }, React.createElement('path', { d: 'M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z' }))
 );
 
 export default Menu;

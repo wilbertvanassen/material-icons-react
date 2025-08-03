@@ -1,84 +1,86 @@
-import React$1 from 'react';
+import * as React from 'react';
+import React__default from 'react';
 
-interface IconProps extends React.SVGProps<SVGSVGElement> {
+interface IconProps {
     size?: number | string;
     color?: string;
     className?: string;
     style?: React.CSSProperties;
+    [key: string]: any;
 }
 type IconName = 'add' | 'menu' | 'close' | 'settings' | 'home' | 'person' | 'search' | 'favorite' | 'star' | 'delete' | 'edit' | 'share' | 'download' | 'upload' | 'arrow_back' | 'arrow_forward' | 'arrow_upward' | 'arrow_downward' | 'check' | 'check_circle' | 'error' | 'warning' | 'info' | 'notifications' | 'calendar_today' | 'schedule' | 'history' | 'sync' | 'cloud_download' | 'visibility' | 'visibility_off' | 'lock' | 'lock_open' | 'help';
 
-declare const Add: React$1.FC<IconProps>;
+declare const Add: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Menu: React$1.FC<IconProps>;
+declare const Menu: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Close: React$1.FC<IconProps>;
+declare const Close: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Settings: React$1.FC<IconProps>;
+declare const Settings: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Home: React$1.FC<IconProps>;
+declare const Home: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Person: React$1.FC<IconProps>;
+declare const Person: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Search: React$1.FC<IconProps>;
+declare const Search: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Favorite: React$1.FC<IconProps>;
+declare const Favorite: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Star: React$1.FC<IconProps>;
+declare const Star: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Delete: React$1.FC<IconProps>;
+declare const Delete: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Edit: React$1.FC<IconProps>;
+declare const Edit: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Share: React$1.FC<IconProps>;
+declare const Share: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Download: React$1.FC<IconProps>;
+declare const Download: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Upload: React$1.FC<IconProps>;
+declare const Upload: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const ArrowBack: React$1.FC<IconProps>;
+declare const ArrowBack: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const ArrowForward: React$1.FC<IconProps>;
+declare const ArrowForward: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const ArrowUpward: React$1.FC<IconProps>;
+declare const ArrowUpward: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const ArrowDownward: React$1.FC<IconProps>;
+declare const ArrowDownward: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Check: React$1.FC<IconProps>;
+declare const Check: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const CheckCircle: React$1.FC<IconProps>;
+declare const CheckCircle: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Error: React$1.FC<IconProps>;
+declare const Error: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Warning: React$1.FC<IconProps>;
+declare const Warning: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Info: React$1.FC<IconProps>;
+declare const Info: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Notifications: React$1.FC<IconProps>;
+declare const Notifications: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const CalendarToday: React$1.FC<IconProps>;
+declare const CalendarToday: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Schedule: React$1.FC<IconProps>;
+declare const Schedule: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const History: React$1.FC<IconProps>;
+declare const History: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Sync: React$1.FC<IconProps>;
+declare const Sync: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const CloudDownload: React$1.FC<IconProps>;
+declare const CloudDownload: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Visibility: React$1.FC<IconProps>;
+declare const Visibility: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const VisibilityOff: React$1.FC<IconProps>;
+declare const VisibilityOff: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Lock: React$1.FC<IconProps>;
+declare const Lock: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const LockOpen: React$1.FC<IconProps>;
+declare const LockOpen: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
-declare const Help: React$1.FC<IconProps>;
+declare const Help: ({ size, color, className, style, ...props }: IconProps) => React.ReactSVGElement;
 
 interface MainIconProps extends IconProps {
     name: IconName;
 }
-declare const Icon: React$1.FC<MainIconProps>;
+declare const Icon: React__default.FC<MainIconProps>;
 
 export { Add, ArrowBack, ArrowDownward, ArrowForward, ArrowUpward, CalendarToday, Check, CheckCircle, Close, CloudDownload, Delete, Download, Edit, Error, Favorite, Help, History, Home, Icon, IconName, IconProps, Info, Lock, LockOpen, Menu, Notifications, Person, Schedule, Search, Settings, Share, Star, Sync, Upload, Visibility, VisibilityOff, Warning };
