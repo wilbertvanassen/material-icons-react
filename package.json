@@ -1,6 +1,6 @@
 {
   "name": "@wilbertvanassen/material-icons-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Google Material Symbols as React components",
   "type": "module",
   "main": "dist/index.js",
